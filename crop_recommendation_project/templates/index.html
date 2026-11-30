@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Educational crop recommendation system using machine learning.">
+  <title>Crop Recommendation System</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">✳</span> AgriGuide <span class="tag">ML PROJECT</span></div>
+    <div class="top-note">Crop Recommendation System</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">SMARTER CROP SELECTION</div>
+      <h1>Find a crop suited to<br><em>your field conditions.</em></h1>
+      <p>Enter the soil nutrient and environmental parameters. The trained machine learning model will predict a suitable crop from the dataset.</p>
+      <div class="hero-pills"><span>● 7 input parameters</span><span>● Machine learning</span><span>● {{ model_name }}</span></div>
+    </section>
+
+    <section class="workspace">
+      <form class="form-card" method="POST" action="/">
+        <div class="card-heading">
+          <div><div class="eyebrow">FIELD PARAMETERS</div><h2>Enter your values</h2></div>
+          <span class="step">01 / INPUT</span>
+        </div>
+        <div class="fields">
+          {% for key, label, hint in fields %}
+          <label class="field">
+            <span>{{ label }}</span>
+            <input name="{{ key }}" type="number" step="any" required
+              value="{{ values[key] }}" placeholder="Enter {{ label|lower }}">
+            <small>{{ hint }}</small>
+          </label>
+          {% endfor %}
+        </div>
+        <button class="submit" type="submit">Recommend suitable crop <span>→</span></button>
+        <p class="form-foot">All seven values are required. Use values from a soil test and relevant local weather data.</p>
+      </form>
+
+      <aside class="result-card">
+        <div class="card-heading">
+          <div><div class="eyebrow">PREDICTION RESULT</div><h2>Recommendation</h2></div>
+          <span class="result-symbol">✳</span>
+        </div>
+        {% if error %}
+          <div class="notice error">{{ error }}</div>
+        {% elif prediction %}
+          <div class="result-label">PREDICTED CROP</div>
+          <div class="crop-name">{{ prediction|title }}</div>
+          <p class="result-copy">This is the crop class predicted by the selected machine learning model for the values entered.</p>
+          {% if top_crops %}
+          <div class="top-title">TOP MODEL SCORES</div>
+          {% for crop in top_crops %}
+          <div class="score-row">
+            <div class="score-meta"><span>{{ crop.name|title }}</span><b>{{ crop.score }}%</b></div>
+            <div class="track"><div class="fill" style="width: {{ crop.score }}%"></div></div>
+          </div>
+          {% endfor %}
+          <p class="tiny-note">Scores are model outputs, not guaranteed real-world probabilities.</p>
+          {% endif %}
+        {% else %}
+          <div class="empty-state">
+            <div class="plant">♧</div>
+            <h3>Your result will appear here</h3>
+            <p>Complete all seven fields and select “Recommend suitable crop” to run the model.</p>
+          </div>
+        {% endif %}
+        <div class="result-bottom"><span class="status-dot"></span> MODEL-BASED PREDICTION</div>
+      </aside>
+    </section>
+
+    <section class="info-strip">
+      <div><b>01</b><span>Input parameters</span></div>
+      <div><b>02</b><span>Trained ML model</span></div>
+      <div><b>03</b><span>Crop prediction</span></div>
+    </section>
+
+    <div class="disclaimer"><b>Academic demonstration:</b> This system is trained on a public dataset and is not a substitute for local agricultural advice. Actual crop suitability depends on additional regional, seasonal, irrigation, soil and market factors.</div>
+  </main>
+  <footer>AGriGuide · Crop Recommendation System · Machine Learning Academic Project</footer>
+</body>
+</html>
