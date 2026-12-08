@@ -1,15 +1,18 @@
 """Flask interface for the trained crop recommendation model."""
 from pathlib import Path
+import os
 import json
 import joblib
 import numpy as np
-from flask import Flask, render_template, request, send_from_directory
+from flask import Flask, render_template, request, redirect, url_for, session, send_from_directory
 
 BASE_DIR = Path(__file__).parent
 MODEL_PATH = BASE_DIR / "models" / "crop_model.pkl"
 METADATA_PATH = BASE_DIR / "models" / "model_metadata.json"
 
 app = Flask(__name__)
+# Configure SECRET_KEY in Vercel Environment Variables for persistent production sessions.
+app.secret_key = os.environ.get("SECRET_KEY", "agriguide-demo-local-secret-change-in-production")
 
 FEATURES = ["N", "P", "K", "temperature", "humidity", "ph", "rainfall"]
 FIELDS = [
@@ -41,8 +44,32 @@ def stylesheet():
     # Vercel serves /public/style.css as /style.css; this route keeps local Flask working.
     return send_from_directory(BASE_DIR / "public", "style.css")
 
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    error = None
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+        # Demo-only access: any non-empty username and password are accepted.
+        # No account is created and no password is stored.
+        if username and password:
+            session["user"] = username
+            return redirect(url_for("index"))
+        error = "Enter a username and password to continue."
+    return render_template("login.html", error=error)
+
+
+@app.route("/logout", methods=["POST"])
+def logout():
+    session.clear()
+    return redirect(url_for("login"))
+
+
 @app.route("/", methods=["GET", "POST"])
 def index():
+    if not session.get("user"):
+        return redirect(url_for("login"))
+
     prediction = None
     top_crops = []
     error = None
@@ -85,8 +112,10 @@ def index():
     return render_template(
         "index.html", fields=FIELDS, values=values,
         prediction=prediction, top_crops=top_crops,
-        error=error, model_name=metadata.get("selected_model", "Not trained")
+        error=error, model_name=metadata.get("selected_model", "Not trained"),
+        username=session.get("user", "Farmer")
     )
+
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=True)
