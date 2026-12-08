@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sign in to AgriGuide, a crop recommendation demonstration.">
+  <title>Sign in · AgriGuide</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="login-page">
+  <header class="topbar">
+    <a class="brand brand-link" href="/login"><span class="brand-icon">✳</span> AgriGuide</a>
+    <span class="top-note">Crop Recommendation System</span>
+  </header>
+  <main class="login-shell">
+    <section class="login-intro">
+      <div class="eyebrow">WELCOME TO AGRIGUIDE</div>
+      <h1>A clearer way to<br><em>choose your crop.</em></h1>
+      <p>Sign in to explore data-driven crop recommendations based on soil nutrients and environmental conditions.</p>
+      <div class="login-benefits">
+        <div><span class="benefit-mark">✓</span><span>Seven simple field parameters</span></div>
+        <div><span class="benefit-mark">✓</span><span>Machine-learning crop suggestions</span></div>
+        <div><span class="benefit-mark">✓</span><span>A clean, easy-to-use workspace</span></div>
+      </div>
+    </section>
+    <section class="login-card">
+      <div class="login-card-icon">✳</div>
+      <div class="eyebrow">YOUR AGRICULTURE WORKSPACE</div>
+      <h2>Welcome back</h2>
+      <p class="login-subtitle">Enter any username and password to try the demo.</p>
+      {% if error %}<div class="notice error" role="alert">{{ error }}</div>{% endif %}
+      <form method="POST" action="/login" class="login-form">
+        <label class="field"><span>Username</span><input name="username" type="text" autocomplete="username" placeholder="Enter your username" required autofocus></label>
+        <label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" placeholder="Enter any password" required></label>
+        <button class="submit login-submit" type="submit">Sign in <span>→</span></button>
+      </form>
+      <div class="demo-note"><span class="demo-dot"></span><span><b>Demo mode</b> — any non-empty username and password will work. No account is created.</span></div>
+    </section>
+  </main>
+  <footer>AGRIGUIDE · CROP RECOMMENDATION SYSTEM · DEMO ACCESS</footer>
+</body>
+</html>
