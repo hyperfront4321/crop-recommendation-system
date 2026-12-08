@@ -10,7 +10,10 @@
 <body>
   <header class="topbar">
     <div class="brand"><span class="brand-icon">✳</span> AgriGuide <span class="tag">ML PROJECT</span></div>
-    <div class="top-note">Crop Recommendation System</div>
+    <div class="header-actions">
+      <span class="top-note">Hi, {{ username }}</span>
+      <form method="POST" action="/logout"><button class="logout-button" type="submit">Log out</button></form>
+    </div>
   </header>
 
   <main class="container">
